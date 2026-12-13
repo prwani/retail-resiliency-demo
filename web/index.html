@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northstar Supply | The everyday, elevated</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="environment"><span class="pulse"></span><strong id="environment">Connecting to store</strong><span>No charges, shipments or emails are sent.</span></div>
+  <header class="header">
+    <a class="brand" href="/" aria-label="Northstar Supply home"><span class="brand-mark">N<span>+</span></span><span>NORTHSTAR<small>SUPPLY CO.</small></span></a>
+    <nav aria-label="Store navigation">
+      <button class="nav active" data-tab="shop">The collection</button>
+      <button class="nav" data-tab="orders">Your orders</button>
+      <button class="nav" data-tab="profile">Your profile</button>
+    </nav>
+    <div class="header-actions"><span id="signed-in-user" hidden></span><a id="signin" hidden href="/.auth/login/aad?post_login_redirect_uri=/">Sign in</a><a id="signout" hidden href="/.auth/logout?post_logout_redirect_uri=/">Sign out</a><button id="local-signout" class="quiet" hidden>Sign out</button><button id="support-open" class="quiet">Need a hand?</button><button id="cart-open" class="cart-button">Bag <span id="cart-count">0</span></button></div>
+  </header>
+  <main>
+    <div class="store-column">
+      <div id="notice" class="notice" role="status" hidden></div>
+      <section id="shop-view" class="view">
+        <div class="hero"><div class="eyebrow"><span></span> CONSIDERED ESSENTIALS / VOLUME 01</div><h1>The everyday,<br><em>elevated.</em></h1><p>Good design belongs in your daily routine.<br>Discover fewer, better things made for the way you live.</p><a class="primary inline" href="#collection">Explore the collection <span>&darr;</span></a><div class="hero-note">PURPOSEFUL DESIGN <span>/</span> EFFORTLESS EVERYDAY</div><div class="hero-graphic" aria-hidden="true"><div class="orbit"></div><div class="hero-star">+</div><div class="hero-disc">N<span>SUPPLY CO.</span></div></div></div>
+        <div id="collection" class="section-title"><div><div class="eyebrow">YOUR NEW DAILY COMPANIONS</div><h2>The collection <span id="product-count"></span></h2></div><div class="filters" role="group" aria-label="Product category"><button data-filter="All" class="selected">All</button><button data-filter="Everyday">Everyday</button><button data-filter="Electronics">Electronics</button><button data-filter="Home">Home</button></div></div>
+        <div id="products" class="products" aria-live="polite"><p class="empty">Loading the collection...</p></div>
+        <button id="products-more" class="quiet" hidden>Load more products</button>
+        <div class="values"><div><strong>01 / Considered</strong><p>Useful things. Thoughtfully chosen.</p></div><div><strong>02 / Transparent</strong><p>Clear prices. No charges.</p></div><div><strong>03 / Connected</strong><p>Follow every step of your order.</p></div></div>
+      </section>
+      <section id="orders-view" class="view" hidden><div class="section-title"><div><div class="eyebrow">FROM CHECKOUT TO YOUR DOOR</div><h1 class="page-title">Your orders.</h1></div><button id="orders-refresh" class="quiet">Refresh status</button></div><p class="muted">Active orders are durable. Fulfillment is asynchronous and safely retried.</p><div id="orders" aria-live="polite"></div><div class="section-title"><div><div class="eyebrow">A DIFFERENT DATA STORE</div><h2>Historical orders</h2></div><button id="history-load" class="quiet">Load history</button></div><p class="muted">MySQL mapping. Local sample history is over six months old; no archival or deletion policy is enabled.</p><div id="history"></div></section>
+      <section id="profile-view" class="view" hidden><div class="eyebrow">MAKE IT YOUR EVERYDAY</div><h1 class="page-title">A little about you.</h1><p class="muted">Choose how you appear and the collection you prefer.</p><form id="profile-form" class="profile-card"><label>Display name<input id="display-name" maxlength="60" required autocomplete="off" placeholder="Your name"></label><label>Your collection<select id="preference"><option>Everyday</option><option>Electronics</option><option>Home</option></select></label><button class="primary" type="submit">Save preference</button><span id="profile-message" role="status"></span></form></section>
+      <footer><span>NORTHSTAR SUPPLY CO.</span><span>A retail resiliency lab, not a production store.</span><span>DESIGNED FOR THE EVERYDAY.</span></footer>
+    </div>
+    <aside class="operations" aria-label="Workload operator panel">
+      <div class="ops-heading"><div><div class="eyebrow">BEHIND THE EXPERIENCE</div><h2>Workload pulse</h2></div><button id="operator-refresh" class="icon-button" aria-label="Refresh dependency health">&#8635;</button></div>
+      <div id="ops-mode" class="mode-label">LOCAL SIMULATION</div>
+      <p class="ops-intro">Real application paths. Local dependency substitutes. No Azure fault injection.</p>
+      <div class="journey"><div class="eyebrow">BUSINESS JOURNEY</div><div id="journey-steps"><div class="step"><span>1</span>Collection loaded<i id="step-catalog">Waiting</i></div><div class="step"><span>2</span>Cart saved<i id="step-cart">Not started</i></div><div class="step"><span>3</span>Payment<i id="step-payment">Not started</i></div><div class="step"><span>4</span>Order fulfilled<i id="step-fulfillment">Not started</i></div></div></div>
+      <div class="ops-section"><div class="eyebrow">DEPENDENCY SIGNALS</div><div id="dependency-map" class="dependency-map"><p class="muted">Checking service paths...</p></div></div>
+      <div id="simulation-controls" class="ops-section" hidden><div class="eyebrow">EXPLORE A FAILURE / LOCAL ONLY</div><div id="scenarios" class="scenarios"></div><p class="small">Each scenario interrupts a real local path for up to 90 seconds. DNS (10s), identity (20s) and signing-key (15s) caches can delay impact. Stock and paid orders remain durable.</p><button id="simulation-stop" class="stop-button">Stop simulation / restore dependencies</button><div id="fault-state" class="small" role="status">No active simulation</div></div>
+      <div class="ops-footer"><span class="pulse"></span> <span id="updated-at">Awaiting signals</span><p>Healthy process probes do not prove business recovery. Complete a purchase to verify the journey.</p></div>
+    </aside>
+  </main>
+  <dialog id="auth" aria-labelledby="auth-title"><div class="dialog-heading"><div><div class="eyebrow">WELCOME</div><h2 id="auth-title">Sign in or create an account</h2></div></div><form id="auth-form" class="profile-card"><label>Email<input name="email" type="email" autocomplete="username" maxlength="254" required></label><label>Password (12+ characters)<input name="password" type="password" autocomplete="current-password" minlength="1" maxlength="128" required></label><label>Display name (new accounts)<input name="display_name" maxlength="60" autocomplete="name"></label><button id="auth-login" type="submit" class="primary">Sign in</button><button id="auth-register" type="button" class="quiet">Create account</button><p id="auth-error" role="alert"></p></form></dialog>
+  <dialog id="bag" aria-labelledby="bag-title"><div class="dialog-heading"><div><div class="eyebrow">THE GOOD THINGS YOU FOUND</div><h2 id="bag-title">Your bag <span id="bag-items-count"></span></h2></div><button id="cart-close" class="icon-button" aria-label="Close bag">&times;</button></div><div id="cart-items"></div><div class="checkout-summary"><div><span>Total</span><strong id="cart-total">$0.00</strong></div><p>USD. No taxes or shipping calculated. No charge will be made.</p><label class="checkbox"><input id="decline" type="checkbox">Decline this payment</label><button id="checkout" class="primary">Place order &rarr;</button><p id="checkout-message" role="status"></p><p class="small">Your bag expires after 30 minutes. Orders do not. If payment is pending, retry safely using the same checkout.</p></div></dialog>
+  <dialog id="support" aria-labelledby="support-title"><div class="dialog-heading"><div><div class="eyebrow">A LITTLE GUIDANCE</div><h2 id="support-title">Northstar support</h2></div><button id="support-close" class="icon-button" aria-label="Close support">&times;</button></div><div class="support-banner" id="support-mode">No model connected</div><div id="chat" class="chat" aria-live="polite"><p class="assistant">Hello. I can check your order status, profile preference or historical orders. I cannot change orders or issue refunds.</p></div><form id="support-form"><label class="sr-only" for="support-input">Support message</label><input id="support-input" maxlength="2000" placeholder="Ask about your order..." required autocomplete="off"><button type="submit" class="primary">Send</button></form><button id="support-forget" class="quiet">Delete my support conversation</button></dialog>
+</body>
+</html>

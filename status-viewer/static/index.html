@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resiliency status view</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Resource View</h1>
+  <div class="controls">
+    <span id="updated" class="muted" aria-live="polite">Not loaded</span>
+    <button id="refresh" type="button" title="Refresh now">&#8635; Refresh</button>
+    <label class="toggle" title="Reload every 5 seconds">
+      <input id="auto" type="checkbox">
+      <span class="track"><span class="knob"></span></span>
+      <span>Auto-refresh (5s)</span>
+    </label>
+  </div>
+</header>
+<nav id="tabs" class="tabs" role="tablist" aria-label="Deployments"></nav>
+<section class="meta">
+  <h2>Dependency map <span id="overall" class="pill">loading</span> <span id="serving" class="pill srv-primary"></span> <span id="tiers"></span> <span id="demo" class="pill degraded" hidden>DEMO</span></h2>
+  <div id="depinfo" class="muted"></div>
+  <div id="drbanner" class="banner drbanner" hidden></div>
+  <div id="banner" class="banner" hidden></div>
+</section>
+<main class="stage" id="stage">
+  <div id="canvas" class="canvas">
+    <svg id="edges" class="edges" aria-hidden="true"></svg>
+    <div id="nodes"></div>
+  </div>
+</main>
+<footer class="legend">
+  <span class="ok">+ Healthy</span>
+  <span class="warn">! Degraded</span>
+  <span class="bad">X Unavailable</span>
+  <span class="srvkey blue">Blue box: serving from primary</span>
+  <span class="srvkey orange">Orange box: serving from DR</span>
+  <span class="srvkey grey">Grey box: neither / not deployed</span>
+  <span class="muted">Box colour = serving region; dot = health</span>
+  <span class="unknown">? Unknown</span>
+  <span class="off">- Off / deferred</span>
+  <span class="muted">Read-only view of live Azure Resource Manager data</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

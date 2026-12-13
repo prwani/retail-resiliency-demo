@@ -1,0 +1,17 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.auto.tfvars
+*.auto.tfvars.json
+local.tfvars
+local.tfvars.json
+*.tfvars
+*.tfvars.json
+*.local.tfvars*
+provider-schema.json
+validation-*.json
+validation-*.log
+.checkov/
+.functions-validate/
+state-bootstrap/main.json

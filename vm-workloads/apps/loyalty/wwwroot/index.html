@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Retail rewards</title></head>
+<body>
+<h1>Retail rewards</h1>
+<form id="f"><label>Customer ID <input id="c" required></label> <button>Check points</button></form>
+<p id="out"></p>
+<script>
+document.getElementById('f').onsubmit = async e => {
+  e.preventDefault();
+  const r = await fetch('/api/loyalty/' + encodeURIComponent(document.getElementById('c').value));
+  document.getElementById('out').textContent = r.ok ? (await r.json()).points + ' points' : 'Unavailable';
+};
+</script>
+</body></html>

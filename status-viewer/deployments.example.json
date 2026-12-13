@@ -1,0 +1,18 @@
+[
+  {
+    "id": "terraform",
+    "label": "Terraform",
+    "subscription": "<HUB_SUBSCRIPTION_ID>",
+    "resourceGroup": "nsretailb8fa09-private-rg",
+    "prefix": "nsretailb8fa09",
+    "region": "swedencentral"
+  },
+  {
+    "id": "bicep",
+    "label": "Bicep",
+    "subscription": "<WORKLOAD_SUBSCRIPTION_ID>",
+    "resourceGroup": "retailbcp01-private-rg",
+    "prefix": "retailbcp01",
+    "region": "swedencentral"
+  }
+]

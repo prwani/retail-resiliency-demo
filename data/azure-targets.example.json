@@ -1,0 +1,21 @@
+{
+  "subscription_id": "<HUB_SUBSCRIPTION_ID>",
+  "targets": {
+    "orders": {
+      "resource_id": "/subscriptions/<HUB_SUBSCRIPTION_ID>/resourceGroups/REPLACE/providers/Microsoft.Sql/servers/REPLACE/databases/REPLACE",
+      "api_version": "2023-08-01"
+    },
+    "profile": {
+      "resource_id": "/subscriptions/<HUB_SUBSCRIPTION_ID>/resourceGroups/REPLACE/providers/Microsoft.DBforPostgreSQL/flexibleServers/REPLACE/databases/REPLACE",
+      "api_version": "2024-08-01"
+    },
+    "history": {
+      "resource_id": "/subscriptions/<HUB_SUBSCRIPTION_ID>/resourceGroups/REPLACE/providers/Microsoft.DBforMySQL/flexibleServers/REPLACE/databases/REPLACE",
+      "api_version": "2023-12-30"
+    },
+    "catalog": {
+      "resource_id": "/subscriptions/<HUB_SUBSCRIPTION_ID>/resourceGroups/REPLACE/providers/Microsoft.DocumentDB/databaseAccounts/REPLACE/sqlDatabases/REPLACE/containers/products",
+      "api_version": "2024-05-15"
+    }
+  }
+}

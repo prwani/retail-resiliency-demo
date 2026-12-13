@@ -1,0 +1,15 @@
+
+Region             Total Restricted Target
+------             ----- ---------- ------
+polandcentral          0          0 Standard_D2as_v5=absent, Standard_D2s_v5=absent, Standard_D4s_v5=absent
+norwayeast             0          0 Standard_D2as_v5=absent, Standard_D2s_v5=absent, Standard_D4s_v5=absent
+northeurope          145          0 Standard_D2as_v5=absent, Standard_D2s_v5=absent, Standard_D4s_v5=absent
+germanywestcentral     0          0 Standard_D2as_v5=absent, Standard_D2s_v5=absent, Standard_D4s_v5=absent
+swedencentral       1052         10 Standard_D2as_v5=OK, Standard_D2s_v5=OK, Standard_D4s_v5=OK
+francecentral          0          0 Standard_D2as_v5=absent, Standard_D2s_v5=absent, Standard_D4s_v5=absent
+westeurope           777        514 Standard_D2as_v5=absent, Standard_D2s_v5=absent, Standard_D4s_v5=absent
+uksouth                0          0 Standard_D2as_v5=absent, Standard_D2s_v5=absent, Standard_D4s_v5=absent
+switzerlandnorth       0          0 Standard_D2as_v5=absent, Standard_D2s_v5=absent, Standard_D4s_v5=absent
+italynorth             0          0 Standard_D2as_v5=absent, Standard_D2s_v5=absent, Standard_D4s_v5=absent
+
+

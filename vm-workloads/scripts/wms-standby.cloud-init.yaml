@@ -1,0 +1,53 @@
+#cloud-config
+# WMS PostgreSQL warm standby in the DR region (physical streaming replication). Placeholders: __CLIENT_ID__ (this VM's UAMI client id, always passed to IMDS because the VM also has a system identity used only by extensions), __VAULT__ (the dedicated replication-password vault, the only one this VM can read), __PRIMARY_IP__.
+# Seeds from the primary with pg_basebackup using the replicator password read from Key Vault, then streams continuously.
+# Promotion: sudo -u postgres /usr/lib/postgresql/16/bin/pg_ctl promote -D /pgdata/16   (see docs/vm-workloads.md runbook)
+package_update: true
+packages: [curl, gnupg, lsb-release, jq]
+write_files:
+  - path: /usr/local/sbin/wms-standby-init.sh
+    permissions: '0750'
+    content: |
+      #!/bin/bash
+      set -euo pipefail
+      CID=__CLIENT_ID__; VAULT=__VAULT__; PRIMARY=__PRIMARY_IP__
+      tok() { curl -s -H Metadata:true "http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&client_id=${CID}&resource=https://vault.azure.net" | jq -r .access_token; }
+      # Wait for the data disk (LUN 0), then format once and mount by label so the mount is deterministic.
+      DEV=/dev/disk/azure/scsi1/lun0
+      for i in $(seq 1 120); do [ -b "$DEV" ] && break; sleep 5; done
+      [ -b "$DEV" ] || { echo "data disk LUN0 not attached after 10 min" >&2; exit 1; }
+      blkid "$DEV" >/dev/null 2>&1 || mkfs.ext4 -F -L wmsdata "$DEV"
+      mkdir -p /pgdata
+      grep -q 'LABEL=wmsdata' /etc/fstab || echo "LABEL=wmsdata /pgdata ext4 defaults,nofail 0 2" >> /etc/fstab
+      mountpoint -q /pgdata || mount /pgdata
+      mountpoint -q /pgdata || { echo "/pgdata is not mounted" >&2; exit 1; }
+      install -d /usr/share/postgresql-common/pgdg
+      curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
+      echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list
+      apt-get update -y && DEBIAN_FRONTEND=noninteractive apt-get install -y postgresql-16
+      systemctl disable --now postgresql
+      chown postgres:postgres /pgdata
+      if [ ! -d /pgdata/16 ]; then
+        # The primary writes this secret on first boot and RBAC may still be propagating, so retry (~20 min) then fail.
+        PW=""
+        for n in $(seq 1 80); do
+          PW=$(curl -sf -H "Authorization: Bearer $(tok)" "https://${VAULT}.vault.azure.net/secrets/wms-db-replication-password?api-version=7.4" | jq -r '.value // empty') || true
+          [ -n "$PW" ] && break; sleep 15
+        done
+        [ -n "$PW" ] || { echo "wms-db-replication-password not available in Key Vault" >&2; exit 1; }
+        sudo -u postgres env PGPASSWORD="$PW" /usr/lib/postgresql/16/bin/pg_basebackup -h "$PRIMARY" -U replicator -D /pgdata/16 -R -X stream -S wms_standby_slot -C
+        unset PW
+      fi
+      cat > /etc/systemd/system/wms-postgres.service <<EOF
+      [Unit]
+      Description=WMS PostgreSQL standby
+      After=network.target
+      [Service]
+      User=postgres
+      ExecStart=/usr/lib/postgresql/16/bin/postgres -D /pgdata/16 -c config_file=/pgdata/16/postgresql.conf
+      [Install]
+      WantedBy=multi-user.target
+      EOF
+      systemctl daemon-reload; systemctl enable --now wms-postgres
+runcmd:
+  - [bash, /usr/local/sbin/wms-standby-init.sh]

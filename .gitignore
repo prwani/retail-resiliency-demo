@@ -1,0 +1,25 @@
+.local/
+__pycache__/
+*.pyc
+.venv/
+.impeccable/
+.azure/validate-status.json
+
+# Bicep local parameters / what-if output
+infra-bicep/local.bicepparam
+infra-bicep/*.local.bicepparam
+infra-bicep/local-ca.crt
+
+simulator/.secrets/
+simulator/runs/
+
+# Tenant-specific data: keep local only (see docs/wara/README.md)
+docs/wara/WARA-File-*.json
+docs/wara/Expert-Analysis-*.xlsx
+docs/wara/*-run.log
+docs/wara/wara-collector-config.txt
+docs/wara/local/
+docs/region-selection/raw/resources.json
+status-viewer/deployments.json
+.local-only/
+*.local.env

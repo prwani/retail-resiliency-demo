@@ -1,0 +1,49 @@
+[
+  {
+    "name": "<GUID>",
+    "roleName": "nsretailb8fa09-foundry-support-runtime",
+    "description": "Read saved agent definitions and invoke responses; no agent mutation, keys, connection secrets or impersonation.",
+    "roleType": "CustomRole",
+    "assignableScopes": [
+      "/subscriptions/<HUB_SUBSCRIPTION_ID>/resourceGroups/nsretailb8fa09-private-rg"
+    ],
+    "permissions": [
+      {
+        "actions": [],
+        "notActions": [],
+        "dataActions": [
+          "Microsoft.CognitiveServices/accounts/AIServices/endpoints/interact/action",
+          "Microsoft.CognitiveServices/accounts/AIServices/responses/delete",
+          "Microsoft.CognitiveServices/accounts/AIServices/agents/read",
+          "Microsoft.CognitiveServices/accounts/AIServices/responses/write",
+          "Microsoft.CognitiveServices/accounts/AIServices/responses/read"
+        ],
+        "notDataActions": []
+      }
+    ]
+  },
+  {
+    "name": "<GUID>",
+    "roleName": "retail-foundry-temporary-author",
+    "description": "Temporary approved private lab saved agent authoring; removed immediately after publication.",
+    "roleType": "CustomRole",
+    "assignableScopes": [
+      "/subscriptions/<HUB_SUBSCRIPTION_ID>/resourceGroups/nsretailb8fa09-private-rg"
+    ],
+    "permissions": [
+      {
+        "actions": [],
+        "notActions": [],
+        "dataActions": [
+          "Microsoft.CognitiveServices/accounts/AIServices/agents/read",
+          "Microsoft.CognitiveServices/accounts/AIServices/agents/write",
+          "Microsoft.CognitiveServices/accounts/AIServices/endpoints/interact/action",
+          "Microsoft.CognitiveServices/accounts/AIServices/responses/read",
+          "Microsoft.CognitiveServices/accounts/AIServices/responses/write",
+          "Microsoft.CognitiveServices/accounts/AIServices/responses/delete"
+        ],
+        "notDataActions": []
+      }
+    ]
+  }
+]

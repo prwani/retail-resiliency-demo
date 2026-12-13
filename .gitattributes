@@ -1,0 +1,5 @@
+
+# VM bootstrap scripts run on Linux; keep LF
+vm-workloads/scripts/*.sh text eol=lf
+vm-workloads/scripts/*.yaml text eol=lf
+vm-workloads/apps/wms/** text eol=lf

@@ -1,0 +1,903 @@
+[
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.alertsmanagement/smartdetectoralertrules",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "global"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 2,
+    "ResourceType": "microsoft.app/containerapps",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.app/managedenvironments",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.cache/redisenterprise",
+    "ImplementedSkus": {
+      "name": "Balanced_B1",
+      "count": 1
+    },
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "Balanced_B1",
+        "count": 1
+      }
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.cdn/profiles",
+    "ImplementedSkus": {
+      "name": "Premium_AzureFrontDoor",
+      "count": 1
+    },
+    "ImplementedRegions": [
+      "global"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "Premium_AzureFrontDoor",
+        "count": 1
+      }
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.cdn/profiles/afdendpoints",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "global"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.cognitiveservices/accounts",
+    "ImplementedSkus": {
+      "name": "S0",
+      "count": 1
+    },
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "S0",
+        "count": 1
+      }
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.cognitiveservices/accounts/projects",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 7,
+    "ResourceType": "microsoft.compute/disks",
+    "ImplementedSkus": {
+      "name": "Standard_LRS",
+      "tier": "Standard",
+      "count": 7
+    },
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "Standard_LRS",
+        "tier": "Standard",
+        "count": 7
+      }
+    }
+  },
+  {
+    "ResourceCount": 5,
+    "ResourceType": "microsoft.compute/virtualmachines",
+    "ImplementedSkus": [
+      {
+        "vmSize": "Standard_D2as_v5",
+        "count": 1
+      },
+      {
+        "vmSize": "Standard_D2s_v5",
+        "count": 2
+      },
+      {
+        "vmSize": "Standard_D4s_v5",
+        "count": 2
+      }
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": [
+        {
+          "vmSize": "Standard_D2as_v5",
+          "count": 1,
+          "available": "true"
+        },
+        {
+          "vmSize": "Standard_D2s_v5",
+          "count": 2,
+          "available": "true"
+        },
+        {
+          "vmSize": "Standard_D4s_v5",
+          "count": 2,
+          "available": "true"
+        }
+      ]
+    }
+  },
+  {
+    "ResourceCount": 14,
+    "ResourceType": "microsoft.compute/virtualmachines/extensions",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 2,
+    "ResourceType": "microsoft.compute/virtualmachines/runcommands",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.containerregistry/registries",
+    "ImplementedSkus": {
+      "name": "Premium",
+      "tier": "Premium",
+      "count": 1
+    },
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "Premium",
+        "tier": "Premium",
+        "count": 1
+      }
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.containerservice/managedclusters",
+    "ImplementedSkus": {
+      "name": "Base",
+      "tier": "Free",
+      "count": 1
+    },
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "Base",
+        "tier": "Free",
+        "count": 1
+      }
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.dbformysql/flexibleservers",
+    "ImplementedSkus": {
+      "name": "Standard_B1ms",
+      "tier": "Burstable",
+      "count": 1
+    },
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "Standard_B1ms",
+        "tier": "Burstable",
+        "count": 1,
+        "available": "true"
+      }
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.dbforpostgresql/flexibleservers",
+    "ImplementedSkus": {
+      "name": "Standard_B1ms",
+      "tier": "Burstable",
+      "count": 1
+    },
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "Standard_B1ms",
+        "tier": "Burstable",
+        "count": 1,
+        "available": "true"
+      }
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.documentdb/databaseaccounts",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 2,
+    "ResourceType": "microsoft.eventgrid/systemtopics",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.insights/components",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 2,
+    "ResourceType": "microsoft.insights/datacollectionrules",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 4,
+    "ResourceType": "microsoft.keyvault/vaults",
+    "ImplementedSkus": {
+      "name": "standard",
+      "family": "A",
+      "count": 4
+    },
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "standard",
+        "family": "A",
+        "count": 4
+      }
+    }
+  },
+  {
+    "ResourceCount": 13,
+    "ResourceType": "microsoft.managedidentity/userassignedidentities",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.network/frontdoorwebapplicationfirewallpolicies",
+    "ImplementedSkus": {
+      "name": "Premium_AzureFrontDoor",
+      "count": 1
+    },
+    "ImplementedRegions": [
+      "global"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "Premium_AzureFrontDoor",
+        "count": 1
+      }
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.network/loadbalancers",
+    "ImplementedSkus": {
+      "name": "Standard",
+      "tier": "Regional",
+      "count": 1
+    },
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "Standard",
+        "tier": "Regional",
+        "count": 1
+      }
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.network/natgateways",
+    "ImplementedSkus": {
+      "name": "Standard",
+      "tier": "Regional",
+      "count": 1
+    },
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "Standard",
+        "tier": "Regional",
+        "count": 1
+      }
+    }
+  },
+  {
+    "ResourceCount": 22,
+    "ResourceType": "microsoft.network/networkinterfaces",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 14,
+    "ResourceType": "microsoft.network/networksecuritygroups",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 16,
+    "ResourceType": "microsoft.network/privatednszones",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "global"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 16,
+    "ResourceType": "microsoft.network/privatednszones/virtualnetworklinks",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "global"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 16,
+    "ResourceType": "microsoft.network/privateendpoints",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.network/privatelinkservices",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.network/publicipaddresses",
+    "ImplementedSkus": {
+      "name": "Standard",
+      "tier": "Regional",
+      "count": 1
+    },
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "Standard",
+        "tier": "Regional",
+        "count": 1
+      }
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.network/virtualnetworks",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.operationalinsights/workspaces",
+    "ImplementedSkus": {
+      "name": "PerGB2018",
+      "lastSkuUpdate": "2026-11-27T05:24:56.2628503Z",
+      "count": 1
+    },
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "PerGB2018",
+        "lastSkuUpdate": "2026-11-27T05:24:56.2628503Z",
+        "count": 1
+      }
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.recoveryservices/vaults",
+    "ImplementedSkus": {
+      "name": "RS0",
+      "tier": "Standard",
+      "count": 1
+    },
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "RS0",
+        "tier": "Standard",
+        "count": 1
+      }
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.servicebus/namespaces",
+    "ImplementedSkus": {
+      "name": "Premium",
+      "tier": "Premium",
+      "capacity": 1,
+      "count": 1
+    },
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "Premium",
+        "tier": "Premium",
+        "capacity": 1,
+        "count": 1
+      }
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.sql/servers",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 2,
+    "ResourceType": "microsoft.sql/servers/databases",
+    "ImplementedSkus": [
+      {
+        "name": "GP_SYSTEM",
+        "tier": "System",
+        "capacity": 4,
+        "count": 1
+      },
+      {
+        "name": "Standard",
+        "tier": "Standard",
+        "capacity": 10,
+        "count": 1
+      }
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": [
+        {
+          "name": "GP_SYSTEM",
+          "tier": "System",
+          "capacity": 4,
+          "count": 1,
+          "available": "true"
+        },
+        {
+          "name": "Standard",
+          "tier": "Standard",
+          "capacity": 10,
+          "count": 1,
+          "available": "true"
+        }
+      ]
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.sqlvirtualmachine/sqlvirtualmachines",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 2,
+    "ResourceType": "microsoft.storage/storageaccounts",
+    "ImplementedSkus": {
+      "name": "Standard_LRS",
+      "tier": "Standard",
+      "count": 2
+    },
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "Standard_LRS",
+        "tier": "Standard",
+        "count": 2,
+        "available": "true"
+      }
+    }
+  },
+  {
+    "ResourceCount": 2,
+    "ResourceType": "microsoft.web/serverfarms",
+    "ImplementedSkus": [
+      {
+        "name": "FC1",
+        "tier": "FlexConsumption",
+        "capacity": 0,
+        "family": "FC",
+        "size": "FC1",
+        "count": 1
+      },
+      {
+        "name": "P0v3",
+        "tier": "Premium0V3",
+        "capacity": 1,
+        "family": "Pv3",
+        "size": "P0v3",
+        "count": 1
+      }
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": [
+        {
+          "name": "FC1",
+          "tier": "FlexConsumption",
+          "capacity": 0,
+          "family": "FC",
+          "size": "FC1",
+          "count": 1
+        },
+        {
+          "name": "P0v3",
+          "tier": "Premium0V3",
+          "capacity": 1,
+          "family": "Pv3",
+          "size": "P0v3",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "ResourceCount": 3,
+    "ResourceType": "microsoft.web/sites",
+    "ImplementedSkus": [
+      {
+        "name": "FlexConsumption",
+        "count": 1
+      },
+      {
+        "name": "Premium0V3",
+        "count": 2
+      }
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": [
+        {
+          "name": "FlexConsumption",
+          "count": 1
+        },
+        {
+          "name": "Premium0V3",
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.containerinstance/containergroups",
+    "ImplementedSkus": {
+      "name": "Standard",
+      "count": 1
+    },
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true",
+      "SKUs": {
+        "name": "Standard",
+        "count": 1
+      }
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.managedidentity/userassignedidentities",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  },
+  {
+    "ResourceCount": 1,
+    "ResourceType": "microsoft.managedidentity/userassignedidentities",
+    "ImplementedSkus": [
+      "N/A"
+    ],
+    "ImplementedRegions": [
+      "swedencentral"
+    ],
+    "meterIds": [],
+    "SelectedRegion": {
+      "region": "northeurope",
+      "available": "true"
+    }
+  }
+]

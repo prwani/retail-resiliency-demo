@@ -1,0 +1,37 @@
+{
+  "location": "swedencentral",
+  "identity": { "type": "SystemAssigned" },
+  "properties": {
+    "selectors": [
+      {
+        "type": "List",
+        "id": "sel1",
+        "targets": [
+          {
+            "type": "ChaosTarget",
+            "id": "/subscriptions/<WORKLOAD_SUBSCRIPTION_ID>/resourceGroups/retailbcp01-private-rg/providers/Microsoft.Compute/virtualMachines/retailbcp01-wmsapp/providers/Microsoft.Chaos/targets/Microsoft-VirtualMachine"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "name": "lose-wms-app-vm",
+        "branches": [
+          {
+            "name": "b1",
+            "actions": [
+              {
+                "type": "continuous",
+                "name": "urn:csci:microsoft:virtualMachine:shutdown/1.0",
+                "selectorId": "sel1",
+                "duration": "PT5M",
+                "parameters": [{ "key": "abruptShutdown", "value": "true" }]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

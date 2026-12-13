@@ -1,0 +1,41 @@
+{
+  "location": "swedencentral",
+  "identity": { "type": "SystemAssigned" },
+  "properties": {
+    "selectors": [
+      {
+        "type": "List",
+        "id": "sel1",
+        "targets": [
+          {
+            "type": "ChaosTarget",
+            "id": "/subscriptions/<WORKLOAD_SUBSCRIPTION_ID>/resourceGroups/MC_retailbcp01-private-rg_retailbcp01-aks_swedencentral/providers/Microsoft.Compute/virtualMachineScaleSets/aks-system-11732067-vmss/providers/Microsoft.Chaos/targets/Microsoft-VirtualMachineScaleSet"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "name": "lose-aks-nodes",
+        "branches": [
+          {
+            "name": "b1",
+            "actions": [
+              {
+                "type": "continuous",
+                "name": "urn:csci:microsoft:virtualMachineScaleSet:shutdown/1.0",
+                "selectorId": "sel1",
+                "duration": "PT5M",
+                "parameters": [
+                  { "key": "abruptShutdown", "value": "true" },
+                  { "key": "instances", "value": "[\"12\"]" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+

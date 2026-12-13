@@ -1,0 +1,2 @@
+FROM nsretailb8fa09acr.azurecr.io/retail-web@sha256:c75b58fd75345061180d6187230d1c1ec5667c6a9884e2f1cb2d1d3330c82c87
+COPY --chown=0:0 web /app/web

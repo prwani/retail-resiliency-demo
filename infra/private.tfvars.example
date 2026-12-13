@@ -1,0 +1,24 @@
+network_mode                  = "private"
+name                          = "replaceunique"
+subscription_id               = "<HUB_SUBSCRIPTION_ID>"
+tenant_id                     = "00000000-0000-0000-0000-000000000000"
+database_admin_object_id      = "00000000-0000-0000-0000-000000000000"
+database_admin_name           = "REPLACE-existing-database-admins-group"
+aks_admin_group_object_ids    = ["00000000-0000-0000-0000-000000000000"]
+mysql_directory_identity_id   = "/subscriptions/REPLACE/resourceGroups/REPLACE/providers/Microsoft.ManagedIdentity/userAssignedIdentities/REPLACE"
+api_audience                  = "00000000-0000-0000-0000-000000000000"
+api_scope                     = "api://REPLACE-approved-internal-api/.default"
+api_auth_client_id            = "00000000-0000-0000-0000-000000000000"
+customer_jwt_audience         = "00000000-0000-0000-0000-000000000000"
+catalog_order_base_url        = "https://orders.retail.internal"
+support_enabled               = false
+provision_application_containers = false
+configure_secret_bindings = false
+
+# Optional VM tier (private mode only; see variables.tf). Never put keys other than an SSH PUBLIC key here.
+# vm_workloads = {
+#   loyalty        = true
+#   wms            = true
+#   ssh_public_key = "ssh-ed25519 AAAA... replace-with-public-key"
+#   dr             = { enabled = true, location = "norwayeast" }
+# }

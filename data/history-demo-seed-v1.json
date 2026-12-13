@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "label": "DEMO-HIST-V1",
+  "count": 60,
+  "first_created_utc": "2024-11-01T12:00:00Z",
+  "last_created_utc": "2026-10-01T12:00:00Z",
+  "statuses": ["fulfilled", "fulfilled", "fulfilled", "fulfilled", "fulfilled", "fulfilled", "fulfilled", "returned", "refunded", "cancelled"],
+  "total_cents_base": 1900,
+  "total_cents_step": 1379,
+  "total_cents_modulus": 48000,
+  "customer_binding": "session_id from explicitly selected existing fulfilled nonfixture checkout",
+  "id_format": "DEMO-HIST-V1-<uppercase first16 hex of SHA256(customer context)>-<01..60>",
+  "queue_dispatch": false,
+  "live_order_mutation": false,
+  "api_response_cap": 30
+}

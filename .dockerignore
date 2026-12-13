@@ -1,0 +1,12 @@
+.git
+.local
+.venv
+.azure
+.impeccable
+__pycache__
+**/__pycache__
+docs
+tests
+infra
+*.tfstate*
+*.log

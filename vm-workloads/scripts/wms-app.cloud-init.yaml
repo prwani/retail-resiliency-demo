@@ -1,0 +1,50 @@
+#cloud-config
+# WMS app VM (Ubuntu 22.04): runs the container built with `az acr build` and pulled with the VM's managed identity.
+# Placeholders: __ACR__ (registry name), __IMAGE__ (repo@sha256:digest or repo:tag), __DB_HOST__, __VAULT__ (the WMS app-password vault), __CLIENT_ID__ (UAMI client id).
+package_update: true
+packages: [docker.io, curl, jq]
+write_files:
+  - path: /usr/local/sbin/wms-app-start.sh
+    permissions: '0750'
+    content: |
+      #!/bin/bash
+      set -euo pipefail
+      ACR=__ACR__; VAULT=__VAULT__; CID=__CLIENT_ID__
+      imds() { curl -s -H Metadata:true "http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&client_id=${CID}&resource=$1" | jq -r .access_token; }
+      # Exchange the Entra token for an ACR refresh token (no admin user, no stored credentials).
+      # AcrPull role propagation can take minutes after first boot, so retry (up to ~20 min).
+      RT=""
+      for n in $(seq 1 80); do
+        RT=$(curl -sf -X POST "https://${ACR}.azurecr.io/oauth2/exchange" \
+          -d "grant_type=access_token&service=${ACR}.azurecr.io&access_token=$(imds https://management.azure.com/)" | jq -r '.refresh_token // empty') || true
+        [ -n "$RT" ] && break; sleep 15
+      done
+      [ -n "$RT" ] || { echo "could not obtain an ACR refresh token (AcrPull/identity not ready?)" >&2; exit 1; }
+      echo "$RT" | docker login "${ACR}.azurecr.io" -u 00000000-0000-0000-0000-000000000000 --password-stdin
+      # The DB VM writes this secret on its first boot, so wait for it (up to ~20 min).
+      PW=""
+      for n in $(seq 1 80); do
+        PW=$(curl -sf -H "Authorization: Bearer $(imds https://vault.azure.net)" "https://${VAULT}.vault.azure.net/secrets/wms-db-app-password?api-version=7.4" | jq -r '.value // empty') || true
+        [ -n "$PW" ] && break; sleep 15
+      done
+      [ -n "$PW" ] || { echo "wms-db-app-password not available in Key Vault" >&2; exit 1; }
+      docker rm -f wms 2>/dev/null || true
+      docker run -d --name wms --restart always -p 8080:8080 \
+        -e WMS_DB_HOST=__DB_HOST__ -e WMS_DB_NAME=wms -e WMS_DB_USER=wms_app -e WMS_DB_PASSWORD="$PW" \
+        "${ACR}.azurecr.io/__IMAGE__"
+      unset PW RT
+  - path: /etc/systemd/system/wms-app.service
+    content: |
+      [Unit]
+      Description=WMS app container
+      After=docker.service network-online.target
+      [Service]
+      Type=oneshot
+      TimeoutStartSec=1800
+      RemainAfterExit=yes
+      ExecStart=/usr/local/sbin/wms-app-start.sh
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, wms-app]

@@ -1,0 +1,203 @@
+{
+ "drRegion": "norwayeast",
+ "components": {
+  "web": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "DR standby standby, healthy",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  },
+  "aks": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "DR standby standby, healthy",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  },
+  "payment": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "DR standby standby, healthy",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  },
+  "sql": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "SQL failover group, standby, healthy",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  },
+  "cosmos": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "Cosmos write region standby, healthy",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  },
+  "redis": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "DR standby standby, healthy",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  },
+  "acr": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "ACR geo-replica standby, healthy",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  },
+  "frontdoor": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "Front Door DR origin standby, healthy",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  },
+  "wmsapp": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "DR standby standby, healthy",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  },
+  "wmsdb": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "DR standby standby, healthy",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  },
+  "profile": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "DR standby standby, healthy",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  },
+  "postgres": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "Read replica standby, healthy",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  },
+  "history": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "DR standby standby, healthy",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  },
+  "mysql": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "DR standby standby, healthy",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  },
+  "servicebus": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "Namespace re-provisioned (no replication)",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  },
+  "functions": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "DR standby standby, healthy",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  },
+  "lyweb": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "DR standby standby, healthy",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  },
+  "lysql": {
+   "dr": {
+    "deployed": true,
+    "state": "healthy",
+    "text": "DR standby standby, healthy",
+    "region": "norwayeast",
+    "running": true,
+    "serving": false,
+    "why": "primary active"
+   }
+  }
+ }
+}

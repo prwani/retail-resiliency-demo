@@ -1,0 +1,66 @@
+{
+  "spec": {
+    "version": 1,
+    "seed": "northstar-volume-v1",
+    "orders": 1000000,
+    "profiles": 100000,
+    "history": 250000,
+    "products": 10000,
+    "batch_size": 1000,
+    "as_of_epoch": 1767225600
+  },
+  "fingerprint": "f714c01fa1c1f08b9686594df8a69b6d7dc58318c89bbe3d1ab20853ddaf235b",
+  "stores": {
+    "orders": {
+      "products": {
+        "rows": 10000,
+        "sha256_logical": "f98126f5c7b627e05e0ff315f97071e08ca5e9d650c382c1db344ac35f5ed22a"
+      },
+      "orders": {
+        "rows": 1000000,
+        "sha256_logical": "bb830320f6cbea9e6889c21d0c258895dff5e79fe84d09c1f758e2ab2790d28a"
+      },
+      "payment_intents": {
+        "rows": 1000000,
+        "sha256_logical": "7576d71761561da48c011964a8dcf1f84f1f3b8ccb9d415b4f2448f64f9dc025"
+      },
+      "payments": {
+        "rows": 980000,
+        "sha256_logical": "d9a4f32213fab46562286942bd25aaa5432e481ec94cffaf4484add4c2cfe0a5"
+      },
+      "outbox": {
+        "rows": 980000,
+        "sha256_logical": "065a4c2ca40dbca58886a25d5949395c5d276c250c8d9b68cfd9fd0720746ead"
+      },
+      "receipts": {
+        "rows": 800000,
+        "sha256_logical": "21dbdfd02d7ae31c55e72e63ba5f906ab523b8048fe0dc56befb6b3c290574e7"
+      },
+      "notifications": {
+        "rows": 800000,
+        "sha256_logical": "269237d75476237be40d93044085ca96b5202ca5e75e21daaccb754b6af4e1e0"
+      }
+    },
+    "profile": {
+      "profiles": {
+        "rows": 100000,
+        "sha256_logical": "e813a6fa402a2c573b20a283882e9e6c2334e4b594d84b486f17cff11710433c"
+      }
+    },
+    "history": {
+      "history": {
+        "rows": 250000,
+        "sha256_logical": "041ad932311e6f91a55a69232963e2f98a908303fdac4bfab0b65ebc83171464"
+      }
+    }
+  },
+  "business_records": 1360000,
+  "total_relational_rows": 5920000,
+  "catalog_sha256": "f98126f5c7b627e05e0ff315f97071e08ca5e9d650c382c1db344ac35f5ed22a",
+  "local_file_bytes": {
+    "orders.db": 1150861312,
+    "profile.db": 19460096,
+    "history.db": 37228544,
+    "catalog.jsonl": 4571604
+  }
+}
