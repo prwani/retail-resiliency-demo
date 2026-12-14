@@ -1,5 +1,12 @@
 {
  "drRegion": "norwayeast",
+ "hub": {
+  "deployed": true,
+  "components": {
+   "hfw": {"state": "degraded", "status": "Filtering", "badges": [{"text": "Active", "level": "ok"}, {"text": "No zones", "level": "warn"}]},
+   "hvnet": {"state": "degraded", "status": "Active", "badges": [{"text": "Spoke peering Disconnected", "level": "warn"}]}
+  }
+ },
  "components": {
   "web": {
    "dr": {

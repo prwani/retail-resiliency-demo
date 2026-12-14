@@ -1,5 +1,16 @@
 {
  "drRegion": "norwayeast",
+ "hub": {
+  "deployed": true,
+  "components": {
+   "hfw": {"status": "Filtering", "badges": [{"text": "Active", "level": "ok"}, {"text": "SKU Premium", "level": "ok"}, {"text": "Policy attached", "level": "ok"}], "facts": ["Private IP 10.0.0.4"]},
+   "hdns": {"status": "Resolving", "badges": [{"text": "Active", "level": "ok"}, {"text": "Inbound endpoint ready", "level": "ok"}]},
+   "hbastion": {"status": "Ready", "badges": [{"text": "Active", "level": "ok"}, {"text": "SKU Standard", "level": "info"}]},
+   "hddos": {"status": "Protected", "badges": [{"text": "Firewall IP protected", "level": "ok"}, {"text": "Bastion IP protected", "level": "ok"}]},
+   "hvnet": {"status": "Active", "badges": [{"text": "Active", "level": "ok"}, {"text": "Spoke peering Connected", "level": "ok"}], "facts": ["10.0.0.0/22"]},
+   "hsentinel": {"status": "Onboarded", "badges": [{"text": "Sentinel enabled", "level": "ok"}]}
+  }
+ },
  "components": {
   "web": {
    "dr": {
