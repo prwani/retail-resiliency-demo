@@ -60,6 +60,28 @@ History API (App Service, Easy Auth, BFF-only) and its MySQL Flexible Server are
 
 Foundry (account, GPT-5.1 deployment, project), the optional VM tier (loyalty and WMS VMs) and optional DR resources (DR resource group, SQL failover group, Cosmos secondary region, Front Door DR origin, ASR vault) are shown as grey 'Not deployed (optional)' cards until the resources exist. Stopped or deallocated VMs are grey too, not failures. Private endpoints and DNS keep the existing representation (the VNet card plus 'private link' edges).
 
+## Hub and workload modules (collapsible)
+
+The page has two independent, collapsible groups: **Hub module** and **Workload module**. Click a group header to
+expand or collapse just that group (they are not an accordion, so both can be open or closed together); **Expand all** /
+**Collapse all** act on both. Each header shows a state pill and a one-line summary (resource group, region, health
+count, serving region) so the state is visible while collapsed.
+
+The hub is the shared-services resource group from `infra-bicep/modules/production-platform.bicep`, in its own
+subscription: Azure Firewall (Premium), DNS Private Resolver (inbound endpoint), Bastion, DDoS IP protection on the
+firewall/Bastion public IPs, hub VNet plus the `to-spoke` peering state, and Sentinel (onboarded on the workload's
+Log Analytics workspace, so read from the workload subscription). It is enabled per deployment by an optional `hub`
+block in the git-ignored `deployments.json` (see `deployments.example.json`; placeholders only):
+
+```json
+"hub": { "subscription": "<HUB_SUBSCRIPTION_ID>", "resourceGroup": "<HUB_PREFIX>-hub-rg", "prefix": "<HUB_PREFIX>", "region": "swedencentral" }
+```
+
+Resource names follow the Bicep (`<hub prefix>-hub-fw`, `-hub-vnet`, `-hub-bastion`, `-hub-dnsr`, ...). When the hub
+resource group does not exist the section shows **Not deployed** with dimmed cards (no errors); a failed lookup
+(for example no Reader access) shows grey "Hub lookup failed" instead. Deployments without a `hub` block (such as the
+Terraform tab) show no hub section. Demo fixtures take an optional `hub` key (`{"deployed": bool, "components": {...}}`).
+
 ## Primary / DR view, serving region and demo mode
 
 - The map has two sections with identical positions: **Primary** (the deployment's region) on top and **DR** (Norway East, from `drRegion` in `deployments.json`, default `norwayeast`) below. While no DR resources exist, DR collapses to one line, "DR not deployed", and expands automatically once the `<prefix>-dr-rg` resource group or any DR counterpart exists.

@@ -9,6 +9,7 @@ from http.server import ThreadingHTTPServer
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import components as C  # noqa: E402
+import hub as HUB  # noqa: E402
 import server  # noqa: E402
 from azure_client import LookupFailure  # noqa: E402
 
@@ -175,6 +176,57 @@ class ServingTests(unittest.TestCase):
         o["value"][0]["properties"]["enabledState"] = "Disabled"
         self.assertIs(dr.dr_view("frontdoor", {"origins": o}, ctx)["serving"], True)
 
+class HubTests(unittest.TestCase):
+    DEP = {"id": "b", "label": "B", "subscription": "ws", "resourceGroup": "wrg", "prefix": "wp", "region": "swedencentral",
+           "hub": {"subscription": "hs", "resourceGroup": "hrg", "prefix": "hp", "region": "swedencentral"}}
+
+    def test_no_hub_config_means_no_hub_section(self):
+        self.assertIsNone(server.collect(FakeReader({}), CollectTests.dep)["hub"])
+
+    def test_missing_hub_rg_is_not_deployed_without_errors(self):
+        doc = server.collect(FakeReader({}), self.DEP)["hub"]
+        self.assertFalse(doc["deployed"])
+        self.assertEqual(doc["state"], "off")
+        self.assertEqual(len(doc["components"]), len(HUB.HUB_COMPONENTS))
+        self.assertTrue(all(c["status"] == "Not deployed" for c in doc["components"]))
+
+    def test_hub_lookup_failure_is_unknown_not_not_deployed(self):
+        doc = server.collect(FakeReader({}, fail_all=True), self.DEP)["hub"]
+        self.assertTrue(doc["lookupFailed"])
+        self.assertEqual(doc["state"], "unknown")
+
+    def test_deployed_hub_reads_hub_subscription_and_workload_sentinel(self):
+        ready = {"properties": {"provisioningState": "Succeeded"}}
+        reader = FakeReader({"hrg?": {"name": "hrg"}, "azureFirewalls/hp-hub-fw": {**ready, "zones": ["1", "2"],
+                              "properties": {"provisioningState": "Succeeded", "sku": {"tier": "Premium"},
+                                             "firewallPolicy": {"id": "x"}}},
+                             "virtualNetworks/hp-hub-vnet/virtualNetworkPeerings/to-spoke":
+                                 {"properties": {"peeringState": "Disconnected"}},
+                             "virtualNetworks/hp-hub-vnet": {**ready, "properties": {"provisioningState": "Succeeded",
+                                                              "addressSpace": {"addressPrefixes": ["10.0.0.0/22"]}}},
+                             "onboardingStates/default": {"name": "default"}})
+        doc = server.collect(reader, self.DEP)["hub"]
+        cards = {c["id"]: c for c in doc["components"]}
+        self.assertTrue(doc["deployed"])
+        self.assertEqual(cards["hfw"]["state"], "healthy")
+        self.assertEqual(cards["hvnet"]["state"], "degraded")  # peering not Connected
+        self.assertEqual(cards["hsentinel"]["status"], "Onboarded")
+        self.assertTrue(any("/subscriptions/ws/resourceGroups/wrg/" in p and "onboardingStates" in p for p in reader.calls))
+        self.assertTrue(any("/subscriptions/hs/resourceGroups/hrg/" in p and "azureFirewalls/hp-hub-fw" in p
+                            for p in reader.calls))
+
+    def test_ddos_unprotected_ip_is_flagged(self):
+        card = HUB.ev_ddos({"fwpip": {"properties": {}}, "bastionpip": {"properties": {"ddosSettings": {"protectionMode": "Enabled"}}},
+                            "vnet": {"properties": {}}})
+        self.assertEqual(card["state"], "degraded")
+
+    def test_mock_hub_fixtures(self):
+        dep = ServingTests.DEP
+        self.assertTrue(server.mock_doc("dr-ready", dep)["hub"]["deployed"])
+        self.assertEqual(server.mock_doc("failover", dep)["hub"]["state"], "degraded")
+        self.assertFalse(server.mock_doc("no-dr", dep)["hub"]["deployed"])
+
+
 class RenderSmokeTests(unittest.TestCase):
     """Regression: the page went blank because app.js threw at load (const used before definition)."""
 
@@ -185,7 +237,8 @@ class RenderSmokeTests(unittest.TestCase):
             self.skipTest("node not installed")
         here = os.path.dirname(os.path.abspath(__file__))
         dep = ServingTests.DEP
-        docs = [server.mock_doc(s, dep) for s in ("failover", "dr-ready", "no-dr")] + [server.collect(FakeReader({}), dep)]
+        docs = [server.mock_doc(s, dep) for s in ("failover", "dr-ready", "no-dr")] + [server.collect(FakeReader({}), dep),
+                server.collect(FakeReader({}), HubTests.DEP)]
         for doc in docs:
             with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tf:
                 json.dump(doc, tf)

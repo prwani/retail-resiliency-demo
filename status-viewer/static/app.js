@@ -40,7 +40,7 @@ const ICON_BY_ID = { users: "users", frontdoor: "frontdoor", web: "app", history
   profile: "aca", keyvault: "keyvault", acr: "acr", sql: "sql", postgres: "postgres", mysql: "mysql", cosmos: "cosmos",
   servicebus: "servicebus", functions: "functions", redis: "redis", storage: "storage", logs: "logs", network: "vnet",
   foundry: "foundry", fmodel: "foundry-models", fproject: "foundry-project", lyweb: "vm", lysql: "vm", wmsapp: "vm",
-  wmsdb: "vm" };
+  wmsdb: "vm", hfw: "vnet", hdns: "vnet", hbastion: "vnet", hddos: "vnet", hvnet: "vnet", hsentinel: "logs" };
 const SRV_LABEL = { primary: "Primary", dr: "DR", split: "Split", none: "Neither" };
 
 function pos(id, dy) {
@@ -143,12 +143,53 @@ function renderEdges(doc, cardEls) {
 function fit() {
   const stage = $("stage"), canvas = $("canvas");
   const avail = stage.clientWidth - 40;
+  if (avail <= 0) return;  // workload module collapsed; refit when it is expanded
   const s = Math.min(1, avail / W);
   canvas.style.transform = `scale(${s})`;
   stage.style.height = (canvas.offsetHeight * s + 24) + "px";
 }
 
+// Hub and workload are independent collapsible groups (not an accordion).
+const open = { hub: true, workload: true };
+function applyOpen() {
+  ["hub", "workload"].forEach((k) => {
+    $(k + "body").hidden = !open[k];
+    $(k + "head").setAttribute("aria-expanded", String(open[k]));
+    $("mod-" + k).classList.toggle("collapsed", !open[k]);
+  });
+  fit();
+}
+function setOpen(hub, workload) { open.hub = hub; open.workload = workload; applyOpen(); }
+function toggleModule(k) { open[k] = !open[k]; applyOpen(); }
+
+function renderHub(hub) {
+  const sec = $("mod-hub");
+  sec.hidden = !hub;
+  if (!hub) return;
+  const grid = $("hubgrid"), note = $("hubnote");
+  grid.replaceChildren();
+  const pill = $("hubpill");
+  pill.textContent = hub.status; pill.className = "pill " + hub.state;
+  const ok = hub.components.filter((c) => c.state === "healthy").length;
+  $("hubsum").textContent = hub.deployed
+    ? `${hub.resourceGroup} | ${hub.region} | ${ok}/${hub.components.length} healthy`
+    : `${hub.resourceGroup} | ${hub.region} | resource group not found`;
+  note.hidden = hub.deployed && !hub.lookupFailed;
+  note.textContent = hub.lookupFailed
+    ? "Could not read the hub resource group (check az login and Reader on the hub subscription)."
+    : "Hub module not deployed: its resource group does not exist. Deploy the Bicep hub module to see live status here.";
+  note.className = "banner hubnote" + (hub.lookupFailed ? "" : " info");
+  hub.components.forEach((c) => {
+    const n = renderCard(c, 0, hub.deployed ? "hub" : "ghost");
+    n.className = `node ${c.state} srv-hub${hub.deployed ? "" : " ghost"}`;
+    n.style.left = ""; n.style.top = "";
+    grid.appendChild(n);
+  });
+}
+
 function render(doc, stale) {
+  renderHub(doc.hub);
+  applyOpen();
   const nodes = $("nodes");
   const canvas = $("canvas");
   const sec = (label, y, cls) => { const s = el("div", "section " + (cls || ""), label); s.style.top = y + "px"; return s; };
@@ -210,6 +251,9 @@ function renderHeader(doc) {
   const b = $("drbanner");
   b.hidden = !s.banner; b.textContent = s.banner || "";
   $("demo").hidden = !doc.mock;
+  const wp = $("wlpill");
+  wp.textContent = o.textContent; wp.className = "pill " + worst;
+  $("wlsum").textContent = `${d.resourceGroup} | ${d.region} | ${live.length} components | Serving: ${SRV_LABEL[s.overall]}`;
 }
 
 function setBanner(msg) {
@@ -257,6 +301,10 @@ function setAuto(on) {
 
 async function init() {
   $("refresh").addEventListener("click", () => load(true));
+  $("hubhead").addEventListener("click", () => toggleModule("hub"));
+  $("workloadhead").addEventListener("click", () => toggleModule("workload"));
+  $("expand-all").addEventListener("click", () => setOpen(true, true));
+  $("collapse-all").addEventListener("click", () => setOpen(false, false));
   $("auto").addEventListener("change", (e) => setAuto(e.target.checked));
   window.addEventListener("resize", fit);
   try {

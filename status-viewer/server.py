@@ -14,6 +14,7 @@ from urllib.parse import parse_qs, urlparse
 
 from azure_client import AzureReader, LookupFailure
 import dr as DR
+import hub as HUB
 from components import COMPONENTS, EDGES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -85,7 +86,12 @@ def collect(reader, dep, pool=None):
             views[c["id"]] = DR.dr_view(c["id"], results_by_id.get(c["id"], {}), ctx)
         except Exception:  # a surprising DR payload must not break the primary view
             pass
-    return finish(dep, cards, views, DR.summarize(ctx, dep))
+    doc = finish(dep, cards, views, DR.summarize(ctx, dep))
+    try:
+        doc["hub"] = HUB.collect_hub(reader, dep)
+    except Exception:  # the hub section must never break the workload view
+        doc["hub"] = None
+    return doc
 
 
 def finish(dep, cards, dr_views, dr_doc, mock=None):
@@ -125,7 +131,25 @@ def mock_doc(scenario, dep):
                              "serving": None, "why": None, **fx.get("default_dr", {}), **o.get("dr", {})}
     dr_doc = {"deployed": fx.get("drDeployed", True), "lookupFailed": False, "region": fx.get("drRegion", "norwayeast"),
               "regionLive": True, "rg": "present", "asr": "Succeeded"}
-    return finish(dep, cards, views, dr_doc, mock=scenario)
+    doc = finish(dep, cards, views, dr_doc, mock=scenario)
+    doc["hub"] = mock_hub(fx.get("hub"), dep)
+    return doc
+
+
+def mock_hub(fx, dep):
+    """Hub fixture: {"deployed": bool, "components": {id: overrides}}; placeholder names, no Azure access."""
+    if fx is None:
+        return None
+    cfg = dep.get("hub") or {"resourceGroup": "<hub-prefix>-hub-rg", "prefix": "<hub-prefix>", "region": dep["region"]}
+    if not fx.get("deployed", True):
+        return HUB.hub_doc(cfg, dep, HUB.not_deployed_cards(), False)
+    cards = []
+    for comp in HUB.HUB_COMPONENTS:
+        o = fx.get("components", {}).get(comp["id"], {})
+        cards.append({"id": comp["id"], "title": comp["title"], "subtitle": comp["subtitle"],
+                      "state": o.get("state", "healthy"), "status": o.get("status", "Running"),
+                      "badges": o.get("badges", []), "facts": o.get("facts", [])})
+    return HUB.hub_doc(cfg, dep, cards, True)
 
 
 class App:

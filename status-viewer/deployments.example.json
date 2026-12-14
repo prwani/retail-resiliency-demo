@@ -13,6 +13,12 @@
     "subscription": "<WORKLOAD_SUBSCRIPTION_ID>",
     "resourceGroup": "retailbcp01-private-rg",
     "prefix": "retailbcp01",
-    "region": "swedencentral"
+    "region": "swedencentral",
+    "hub": {
+      "subscription": "<HUB_SUBSCRIPTION_ID>",
+      "resourceGroup": "<HUB_PREFIX>-hub-rg",
+      "prefix": "<HUB_PREFIX>",
+      "region": "swedencentral"
+    }
   }
 ]

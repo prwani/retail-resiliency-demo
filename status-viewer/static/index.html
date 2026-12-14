@@ -26,12 +26,34 @@
   <div id="drbanner" class="banner drbanner" hidden></div>
   <div id="banner" class="banner" hidden></div>
 </section>
-<main class="stage" id="stage">
-  <div id="canvas" class="canvas">
-    <svg id="edges" class="edges" aria-hidden="true"></svg>
-    <div id="nodes"></div>
+<div class="modbar">
+  <button id="expand-all" type="button" title="Expand hub and workload">Expand all</button>
+  <button id="collapse-all" type="button" title="Collapse hub and workload">Collapse all</button>
+</div>
+<section class="module" id="mod-hub" hidden>
+  <button class="modhead" id="hubhead" type="button" aria-expanded="true" aria-controls="hubbody">
+    <span class="chev" aria-hidden="true"></span><span class="modtitle">Hub module</span>
+    <span id="hubpill" class="pill off">-</span><span id="hubsum" class="muted"></span>
+  </button>
+  <div id="hubbody" class="modbody">
+    <div id="hubnote" class="banner hubnote" hidden></div>
+    <div id="hubgrid" class="hubgrid"></div>
   </div>
-</main>
+</section>
+<section class="module" id="mod-workload">
+  <button class="modhead" id="workloadhead" type="button" aria-expanded="true" aria-controls="workloadbody">
+    <span class="chev" aria-hidden="true"></span><span class="modtitle">Workload module</span>
+    <span id="wlpill" class="pill off">-</span><span id="wlsum" class="muted"></span>
+  </button>
+  <div id="workloadbody" class="modbody">
+    <main class="stage" id="stage">
+      <div id="canvas" class="canvas">
+        <svg id="edges" class="edges" aria-hidden="true"></svg>
+        <div id="nodes"></div>
+      </div>
+    </main>
+  </div>
+</section>
 <footer class="legend">
   <span class="ok">+ Healthy</span>
   <span class="warn">! Degraded</span>

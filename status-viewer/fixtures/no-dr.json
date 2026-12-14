@@ -1,5 +1,6 @@
 {
  "drRegion": "norwayeast",
  "drDeployed": false,
+ "hub": {"deployed": false},
  "components": {}
 }
