@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -21,8 +22,14 @@ HERE = Path(__file__).resolve().parent.parent
 FIX = HERE / "fixtures"
 
 
+def _resolve(cmd: list) -> list:
+    # Windows az/azqr shims (.cmd) are not found by CreateProcess without an explicit path
+    exe = shutil.which(cmd[0])
+    return [exe, *cmd[1:]] if exe else cmd
+
+
 def _live_runner(cmd: list):
-    subprocess.run(cmd, check=True, shell=False)
+    subprocess.run(_resolve(cmd), check=True, shell=False)
 
 
 def _lag_fn(cfg: dict):
@@ -31,7 +38,7 @@ def _lag_fn(cfg: dict):
         return None
     if command_violations(cmd) or not any(v in cmd for v in ("show", "list", "query")):
         raise SafetyViolation("rpoCommand must be a read-only az command")
-    return lambda: float(subprocess.run(cmd, check=True, capture_output=True, text=True, shell=False).stdout.strip())
+    return lambda: float(subprocess.run(_resolve(cmd), check=True, capture_output=True, text=True, shell=False).stdout.strip())
 
 
 def main(argv=None) -> int:
