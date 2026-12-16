@@ -6,7 +6,7 @@ Read-only, multi-agent assessment of the retail workload and hub. Design: [docs/
 
 ```
 cd agents/resiliency-assessment
-python -m resiliency_assessment --offline          # sanitized fixture + deterministic narrator
+python -m resiliency_assessment --offline          # sanitized inventory, azqr, WARA and plan fixtures
 python -m unittest discover -s tests -t .
 ```
 
@@ -38,7 +38,28 @@ narratives and the executive summary; findings, severity, evidence and ranking a
 
 Install the optional dependency from the approved feed: `pip install -r requirements.txt`.
 
-## Areas and stages
+## Tool integration (no duplicated checks)
 
-Discovery → six analysis agents (compute, data, network-edge, identity-secrets, backup-dr, observability) → dependency
-graph and blast radius → synthesizer (priority = severity × tier weight × blast radius). Chaos injection is a later phase.
+Per-resource configuration and best-practice checks (zone redundancy, SKU and replication settings, backup, diagnostics,
+health probes) are done by two existing tools. This agent does **not** re-implement them; it ingests their output and
+cites it as evidence.
+
+| Input | How | Notes |
+|---|---|---|
+| azqr | `--azqr PATH` or `AZQR_OUTPUT`; or `--run-azqr` with `--config` | Install the official release binary; the agent only runs `azqr scan ... --json` (read-only, Entra auth). |
+| WARA | `--wara PATH` or `WARA_OUTPUT` | Collector JSON or analyzer `.xlsx` (needs `openpyxl`). Run the collector yourself as in [docs/wara/README.md](../../docs/wara/README.md). |
+
+Real tool outputs contain resource IDs: keep them under `tool-output/` (git-ignored). Column and key names are matched
+case-insensitively with aliases because the tools' output schemas evolve; if a field is not picked up, extend the
+aliases in `resiliency_assessment/tools.py`. Missing tools produce a `GAP-*` finding instead of silent omission.
+
+## What the agent adds
+
+- Dependency graph and blast radius per finding.
+- Journey failure paths (browse, order, cart, profile, fulfillment): missing hops, hops without a secondary-region
+  twin, zone-pinned hops, hub/spoke peering state.
+- DR plan verification: parses [docs/dr/dr-plan.md](../../docs/dr/dr-plan.md) and checks that each documented standby
+  exists; rows that cannot be verified statically are listed as drill candidates.
+- Prioritization across sources (severity × tier × blast radius, boosted when azqr and WARA agree) and gap detection.
+
+Chaos injection and drills are a later phase.

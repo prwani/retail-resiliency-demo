@@ -96,6 +96,9 @@ class Finding:
     narrative: str = ""
     blast_radius: list = field(default_factory=list)
     priority: float = 0.0
+    source: str = "agent"  # agent | azqr | wara
+    sources: list = field(default_factory=list)  # tools that independently reported the same issue
+    citations: list = field(default_factory=list)  # tool recommendation ids / links, cited rather than re-derived
 
     def to_dict(self) -> dict:
         d = asdict(self)

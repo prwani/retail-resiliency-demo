@@ -27,3 +27,4 @@ status-viewer/deployments.json
 # resiliency assessment local reports/config
 agents/resiliency-assessment/reports/
 agents/resiliency-assessment/assessment.config.json
+agents/resiliency-assessment/tool-output/
