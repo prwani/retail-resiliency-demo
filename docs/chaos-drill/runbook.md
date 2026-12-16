@@ -38,3 +38,9 @@ Run this only after the workload is unparked and healthy (see the park/unpark ru
 
 Delete restore copies and test failovers yourself (the agent never deletes). Update the DR plan with measured RTO and
 RPO. Park the workload again if you are done. Keep reports local; they can contain resource names.
+
+## Readiness gate
+
+Run the assessment first (or pass `--assess`). The plan then lists, per experiment, ready or BLOCKED with remediation. Blocked experiments cannot be approved or executed; build the missing DR capability (for example a secondary Front Door origin, a SQL failover group, a second Cosmos region, a PostgreSQL replica), re-run the assessment and the plan. A run with nothing runnable exits with code 2.
+Config tips: give web apps `params.edgeProfile` and `params.originGroup` so the Front Door check can be verified; facts that cannot be read count as missing. Offline: `--facts fixtures/facts-partial.json`.
+

@@ -42,6 +42,11 @@ def _result(exp: dict, status: str, **extra) -> dict:
 
 
 def run_one(exp: dict, ctx: Context) -> dict:
+    # DR-readiness gate: no override. Missing or absent verdicts fail closed, even with --execute.
+    ready = exp.get("readiness", {})
+    if ready.get("status") != "ready":
+        return _result(exp, "blocked", reason=ready.get("reason") or "no DR-readiness verdict (fail closed)",
+                       remediation=ready.get("remediation", "run the assessment and readiness checks first"))
     inject, rollback = commands_for(exp, ctx.subscription)
     try:
         enforce(ctx.policy, exp["target"], inject + rollback)

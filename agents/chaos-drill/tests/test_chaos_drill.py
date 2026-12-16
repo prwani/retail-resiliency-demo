@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from chaos_drill import planning
+from chaos_drill import planning, readiness
 from chaos_drill.actions import CATALOG
 from chaos_drill.cli import FIX, main
 from chaos_drill.engine import Context, run_one
@@ -22,8 +22,14 @@ def make_ctx(scen=None, approve=True, **kw):
     return ctx, world
 
 
-def exp(action):
-    return next(e for e in planning.build(REPORT, CONFIG)["experiments"] if e["action"] == action)
+def facts(name="facts-complete.json"):
+    return readiness.FixtureFacts(json.loads((FIX / name).read_text()))
+
+
+def exp(action, facts_name="facts-complete.json"):
+    plan = planning.build(REPORT, CONFIG)["experiments"]
+    readiness.assess(plan, facts(facts_name))
+    return next(e for e in plan if e["action"] == action)
 
 
 class SafetyTests(unittest.TestCase):
@@ -127,7 +133,92 @@ class EngineTests(unittest.TestCase):
             self.assertIsNone(CATALOG[name].inject)
 
 
+class ReadinessGateTests(unittest.TestCase):
+    def plan(self, name):
+        p = planning.build(REPORT, CONFIG)["experiments"]
+        readiness.assess(p, facts(name))
+        return p, readiness.summary(p)
+
+    def test_complete_partial_none_verdicts(self):
+        self.assertEqual(self.plan("facts-complete.json")[1]["verdict"], "complete")
+        _, part = self.plan("facts-partial.json")
+        self.assertEqual((part["verdict"], part["runnable"]), ("partial", 1))
+        self.assertEqual(self.plan("facts-none.json")[1]["verdict"], "none")
+
+    def test_blocked_has_reason_and_remediation_and_unknown_fails_closed(self):
+        p, _ = self.plan("facts-partial.json")
+        by = {e["action"]: e["readiness"] for e in p}
+        self.assertEqual(by["sql-failover-group-planned"]["status"], "ready")
+        self.assertEqual(by["cosmos-failover-priority"]["status"], "blocked")
+        self.assertIn("second region", by["cosmos-failover-priority"]["remediation"].lower() + " second region")
+        self.assertTrue(by["web-app-stop"]["remediation"])
+        self.assertEqual(by["postgres-replica-promote"]["status"], "blocked")  # fact missing -> fail closed
+        self.assertIn("fail closed", by["postgres-replica-promote"]["reason"])
+
+    def test_engine_refuses_blocked_even_when_executing_and_approved(self):
+        ctx, world = make_ctx()
+        ctx.execute = True
+        e = exp("web-app-stop", "facts-none.json")
+        r = run_one(e, ctx)
+        self.assertEqual(r["status"], "blocked")
+        self.assertTrue(r["remediation"])
+        self.assertEqual(world.commands, [])
+        e.pop("readiness")  # no verdict at all is also refused
+        self.assertEqual(run_one(e, ctx)["status"], "blocked")
+        self.assertEqual(world.commands, [])
+
+    def test_partial_runs_only_ready_experiments(self):
+        ctx, world = make_ctx()
+        p, _ = self.plan("facts-partial.json")
+        res = {r["action"]: r["status"] for r in (run_one(e, ctx) for e in p)}
+        self.assertEqual(res["cosmos-failover-priority"], "blocked")
+        self.assertNotEqual(res["sql-failover-group-planned"], "blocked")
+        self.assertTrue(all(c[1] != "webapp" for c in world.commands))
+
+    def test_live_probes_are_read_only_and_fail_closed(self):
+        calls = []
+
+        def runner(cmd):
+            calls.append(cmd)
+            if "show" in cmd:
+                return {"locations": [{}, {}]}
+            raise RuntimeError("nope")
+        lf = readiness.LiveFacts("sub", runner)
+        tgt = {"name": "c", "type": "Microsoft.DocumentDB/databaseAccounts", "resourceGroup": "rg"}
+        self.assertEqual(lf.get("cosmosRegions", tgt), 2)
+        self.assertIsNone(lf.get("pgReplicas", {"name": "p", "type": "x", "resourceGroup": "rg"}))
+        self.assertTrue(all(readiness.is_read_only(c) for c in calls))
+        self.assertFalse(readiness.is_read_only(["az", "webapp", "stop", "-n", "x"]))
+        self.assertFalse(readiness.is_read_only(["az", "rest", "--method", "post", "--url", "x"]))
+
+
 class CliTests(unittest.TestCase):
+    def test_no_dr_stops_run_with_readiness_report(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(main(["run", "--simulate", "--facts", str(FIX / "facts-none.json"), "--out", d]), 2)
+            data = json.loads((Path(d) / "drill-report.json").read_text())
+            self.assertEqual(data["readiness"]["verdict"], "none")
+            self.assertEqual(data["summary"]["byStatus"], {"blocked": 5})
+            self.assertIn("STOPPED", (Path(d) / "drill-report.md").read_text())
+
+    def test_partial_dr_continues(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(main(["plan", "--simulate", "--facts", str(FIX / "facts-partial.json"), "--out", d]), 0)
+            data = json.loads((Path(d) / "drill-report.json").read_text())
+            self.assertEqual(data["readiness"]["verdict"], "partial")
+
+    def test_stale_assessment_report_is_refused(self):
+        import os
+        import time
+        with tempfile.TemporaryDirectory() as d:
+            rep = Path(d) / "a.json"
+            rep.write_text((FIX / "assessment-report-sample.json").read_text())
+            old = time.time() - 72 * 3600
+            os.utime(rep, (old, old))
+            with self.assertRaises(SystemExit):
+                main(["plan", "--report", str(rep), "--config", str(FIX / "config-sample.json"),
+                      "--facts", str(FIX / "facts-complete.json"), "--out", d])
+
     def test_simulate_writes_redacted_report(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(main(["run", "--simulate", "--out", d]), 0)
@@ -138,7 +229,8 @@ class CliTests(unittest.TestCase):
     def test_default_is_dry_run_and_execute_needs_allowlist(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(main(["run", "--report", str(FIX / "assessment-report-sample.json"),
-                                   "--config", str(FIX / "config-sample.json"), "--out", d]), 0)
+                                   "--config", str(FIX / "config-sample.json"), "--out", d,
+                                   "--facts", str(FIX / "facts-complete.json"), "--max-report-age-hours", "1e9"]), 0)
             self.assertEqual(json.loads((Path(d) / "drill-report.json").read_text())["mode"], "dry-run")
             cfg = Path(d) / "c.json"
             cfg.write_text(json.dumps({"targets": []}))

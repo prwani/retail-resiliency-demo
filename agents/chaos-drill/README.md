@@ -42,3 +42,8 @@ seconds). Never commit this file.
   manual runbook steps the agent does not execute.
 - Abort conditions stop an experiment; rollback always runs afterwards and its result is reported.
 - Authentication is the signed-in `az` identity (Entra ID); no keys or secrets are read or stored.
+
+## DR-readiness gate
+
+Assessment-first: `--report` must be fresh (or use `--assess`). Each experiment's recovery prerequisites are checked read-only; missing or unverifiable means BLOCKED, never executed (no override). Partial DR runs only what passes; no DR stops the run (exit code 2). Offline facts: `--facts fixtures/facts-{complete,partial,none}.json`. See docs/chaos-drill/design.md.
+

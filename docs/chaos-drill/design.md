@@ -47,3 +47,20 @@ network-exposure change is possible; Entra authentication through the `az` CLI o
 
 Application-level fault injection inside AKS (use a Chaos Studio experiment prepared in advance), failback after
 irreversible promotions, and Fabric DR (excluded by design).
+
+## Assessment-first and DR-readiness gate
+
+The agents never inject anything on the strength of a plan alone. Order of operations:
+
+1. **Assessment first.** A fresh assessment report is mandatory (default: younger than 24 hours, `--max-report-age-hours`), or run it inline with `--assess <assessment config>`. Only simulation uses fixtures.
+2. **Live, read-only readiness checks per experiment** (`az ... show/list` and GET-only `az rest`). Each action has rules for the recovery path it depends on:
+   - web-app-stop / frontdoor-origin-disable: Front Door origin group has at least two enabled origins.
+   - sql-failover-group-planned: a failover group exists.
+   - cosmos-failover-priority: at least two regions.
+   - postgres-replica-promote: a read replica exists.
+   - asr-test-failover: the vault has protected items.
+   - chaos-studio-experiment / sql-point-in-time-restore: the experiment or database exists.
+3. **Fail closed.** A failed or unverifiable check marks the experiment BLOCKED with the missing capability and its remediation. The engine refuses blocked experiments, and experiments with no verdict, even with `--execute`; there is no override.
+4. **Partial DR.** Only experiments whose checks pass run. The report has a DR readiness section (complete / partial / none).
+5. **No DR.** When nothing is runnable the run stops, exits with code 2 and the report states what to build first.
+

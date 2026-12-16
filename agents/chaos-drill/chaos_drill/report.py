@@ -11,9 +11,10 @@ def redact(text: str) -> str:
     return _GUID.sub("<GUID>", text)
 
 
-def build(mode: str, plan: dict, results: list) -> dict:
+def build(mode: str, plan: dict, results: list, readiness: dict | None = None) -> dict:
     drills = [r for r in results if r["kind"] == "drill" and r["status"] in ("executed", "aborted")]
-    return {"schemaVersion": 1, "mode": mode, "unmatchedTargets": plan["unmatchedTargets"], "results": results,
+    return {"schemaVersion": 2, "mode": mode, "readiness": readiness or {"verdict": "unknown", "runnable": 0, "blocked": 0, "items": []},
+            "unmatchedTargets": plan["unmatchedTargets"], "results": results,
             "summary": {"total": len(results), "byStatus": _count(results, "status"),
                         "byVerdict": _count([r for r in results if "verdict" in r], "verdict"),
                         "rtoMeasured": [{"id": r["id"], "target": r["target"], "measuredSeconds": r.get("measuredRtoSeconds"),
@@ -28,9 +29,17 @@ def _count(rows, key):
 
 
 def to_markdown(report: dict) -> str:
+    rd = report["readiness"]
     out = ["# Chaos and DR drill report", "", f"Mode: **{report['mode']}**. " + (
         "Nothing was executed against Azure." if report["mode"] in ("dry-run", "simulation") else "Executed with per-experiment approval."),
-        "", f"Status counts: {report['summary']['byStatus']}; verdicts: {report['summary']['byVerdict']}", "",
+        "", "## DR readiness", "", f"Verdict: **{rd['verdict']}** ({rd['runnable']} runnable, {rd['blocked']} blocked)", ""]
+    if rd["verdict"] in ("none", "unknown"):
+        out += ["**STOPPED: no experiment is runnable because the required DR capability does not exist (or could not be "
+                "verified). Nothing was run. Fix the items below, re-run the assessment, then retry.**", ""]
+    for it in rd["items"]:
+        out.append(f"- {it['id']} {it['action']} on {it['target']}: **{it['status']}**" +
+                   (f" - {it['reason']}. Remediation: {it['remediation']}" if it["status"] != "ready" else ""))
+    out += ["", f"Status counts: {report['summary']['byStatus']}; verdicts: {report['summary']['byVerdict']}", "",
         "| ID | Kind | Action | Target | Tier | Status | Verdict | Measured RTO / target | Success ratio |", "|---|---|---|---|---|---|---|---|---|"]
     for r in report["results"]:
         rto = f"{r['measuredRtoSeconds']}s / {r['rtoTargetSeconds']}s" if r.get("measuredRtoSeconds") is not None else "n/a"
@@ -39,7 +48,7 @@ def to_markdown(report: dict) -> str:
     out += [""]
     for r in report["results"]:
         out += [f"## {r['id']}: {r['action']} on {r['target']}", "", f"- Hypothesis: {r['hypothesis']}", f"- Status: {r['status']}"]
-        for k in ("reason", "note", "aborted", "rollbackError", "artifacts", "rpoEvidence"):
+        for k in ("reason", "remediation", "note", "aborted", "rollbackError", "artifacts", "rpoEvidence"):
             if r.get(k):
                 out.append(f"- {k}: {r[k]}")
         if r.get("steps"):
