@@ -1,0 +1,15 @@
+{
+  "impacted": [
+    {"validated": false, "serviceCategory": "Databases", "name": "orders", "resourceGroup": "demo-private-rg", "subscriptionId": "<SUB>",
+     "type": "Microsoft.Sql/servers/databases", "resourceID": "/subscriptions/<SUB>/resourceGroups/demo-private-rg/providers/Microsoft.Sql/servers/demo-sql/databases/orders",
+     "category": "HighAvailability", "impact": "High", "recommendationID": "sql-102", "recommendation": "SQL Database should be zone redundant", "learnMore": "https://learn.microsoft.com/azure/azure-sql/database/high-availability-sla"},
+    {"name": "demo-plan", "type": "Microsoft.Web/serverfarms", "resourceID": "/subscriptions/<SUB>/resourceGroups/demo-private-rg/providers/Microsoft.Web/serverfarms/demo-plan",
+     "category": "HighAvailability", "impact": "Medium", "recommendationID": "plan-101", "recommendation": "App Service Plan should be zone redundant", "learnMore": "https://learn.microsoft.com/azure/reliability/reliability-app-service"},
+    {"name": "demo-aks", "type": "Microsoft.ContainerService/managedClusters", "resourceID": "/subscriptions/<SUB>/resourceGroups/demo-private-rg/providers/Microsoft.ContainerService/managedClusters/demo-aks",
+     "category": "HighAvailability", "impact": "High", "recommendationID": "aks-103", "recommendation": "AKS node pools should span availability zones", "learnMore": ""},
+    {"name": "demo-kv", "type": "Microsoft.KeyVault/vaults", "resourceID": "/subscriptions/<SUB>/resourceGroups/demo-private-rg/providers/Microsoft.KeyVault/vaults/demo-kv",
+     "category": "Security", "impact": "Medium", "recommendationID": "kv-105", "recommendation": "Key Vault should have purge protection enabled", "learnMore": ""},
+    {"name": "demo-pg", "type": "Microsoft.DBforPostgreSQL/flexibleServers", "resourceID": "/subscriptions/<SUB>/resourceGroups/demo-private-rg/providers/Microsoft.DBforPostgreSQL/flexibleServers/demo-pg",
+     "category": "BusinessContinuity", "impact": "High", "recommendationID": "psql-104", "recommendation": "PostgreSQL should use a geo-redundant backup and a cross-region replica", "learnMore": ""}
+  ]
+}

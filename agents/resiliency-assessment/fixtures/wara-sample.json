@@ -1,0 +1,15 @@
+{
+  "ImpactedResources": [
+    {"recommendationId": "00000000-sample-0001", "id": "/subscriptions/<SUB>/resourceGroups/demo-private-rg/providers/Microsoft.Sql/servers/demo-sql/databases/orders",
+     "name": "orders", "type": "Microsoft.Sql/servers/databases"},
+    {"recommendationId": "00000000-sample-0002", "id": "/subscriptions/<SUB>/resourceGroups/demo-private-rg/providers/Microsoft.DBforPostgreSQL/flexibleServers/demo-pg",
+     "name": "demo-pg", "type": "Microsoft.DBforPostgreSQL/flexibleServers"},
+    {"recommendationId": "00000000-sample-0003", "id": "/subscriptions/<SUB>/resourceGroups/demo-private-rg/providers/Microsoft.Cdn/profiles/demo-fd",
+     "name": "demo-fd", "type": "Microsoft.Cdn/profiles"}
+  ],
+  "Recommendations": [
+    {"recommendationId": "00000000-sample-0001", "description": "Enable zone redundancy for the SQL database", "impact": "High", "category": "Availability", "learnMoreLink": "https://learn.microsoft.com/azure/azure-sql/database/high-availability-sla"},
+    {"recommendationId": "00000000-sample-0002", "description": "Configure a cross-region replica for the flexible server", "impact": "High", "category": "Availability", "learnMoreLink": ""},
+    {"recommendationId": "00000000-sample-0003", "description": "Add a second origin in another region and tune health probes", "impact": "Medium", "category": "Availability", "learnMoreLink": ""}
+  ]
+}
