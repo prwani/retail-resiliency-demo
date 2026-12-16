@@ -187,10 +187,18 @@ The deployment package ships both `infra\` (Terraform) and `infra-bicep\` (Bicep
 
 ## Personal data
 
-Do not commit subscription/tenant/object IDs, emails or IPs. Use placeholders (<TENANT_ID>, <WORKLOAD_SUBSCRIPTION_ID>, <HUB_SUBSCRIPTION_ID>) in docs and read real values from env vars (HUB_SUBSCRIPTION_ID, WORKLOAD_SUBSCRIPTION_ID, AZURE_TENANT_ID, etc.) or git-ignored local files. WARA tool output stays local (see docs/wara/README.md; tool: https://github.com/Azure/Well-Architected-Reliability-Assessment). CI runs scripts/check-personal-data.py.
+Do not commit subscription/tenant/object IDs, emails or IPs. Use placeholders (<TENANT_ID>, <WORKLOAD_SUBSCRIPTION_ID>, <HUB_SUBSCRIPTION_ID>) in docs and read real values from env vars (HUB_SUBSCRIPTION_ID, WORKLOAD_SUBSCRIPTION_ID, AZURE_TENANT_ID, etc.) or git-ignored local files. WARA tool output stays local (see docs/wara/README.md; tool: https://github.com/Azure/Well-Architected-Reliability-Assessment). Run `python scripts/check-personal-data.py` locally before every commit (there are no CI workflows; optionally add it as a git pre-commit hook).
 
 
 ## Local-only data
 
 Tenant-specific files (WARA collector config and outputs, region-selection raw dumps, status-viewer/deployments.json, local bicepparam) are never committed. Keep them in a folder outside the repo (the maintainer uses a local-only folder next to the checkout) and see docs/wara/README.md for how to recreate them from the example templates.
 
+## Resiliency assessment, chaos and DR drills
+
+The agentic assessment and chaos/DR-drill tooling lives in its own repository, [prwani/agentic-resiliency-toolkit](https://github.com/prwani/agentic-resiliency-toolkit), which uses this demo as its example target (see its quickstart). Everything about deploying, parking/unparking, DR/backup and cost stays here:
+
+- Deploy: [docs/deployment.md](docs/deployment.md), [docs/architecture/azure-sizing-cost.md](docs/architecture/azure-sizing-cost.md)
+- Park/unpark (Service Bus, Front Door) and pause/resume with hourly costs: [docs/bicep-pause-restart.md](docs/bicep-pause-restart.md), `scripts/park-retail.ps1`
+- DR plan, backlog, drill SOP and DR cost: [docs/dr/](docs/dr/README.md)
+- Backup: [docs/backup-azure.md](docs/backup-azure.md), [docs/backup-restore.md](docs/backup-restore.md)

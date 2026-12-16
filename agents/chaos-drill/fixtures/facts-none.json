@@ -1,7 +1,0 @@
-{
-  "demo-web": {"frontdoorEnabledOrigins": 1},
-  "demo-fd": {"frontdoorEnabledOrigins": 1},
-  "demo-sql": {"sqlFailoverGroups": 0},
-  "demo-cosmos": {"cosmosRegions": 1},
-  "demo-pg": {"pgReplicas": 0}
-}
