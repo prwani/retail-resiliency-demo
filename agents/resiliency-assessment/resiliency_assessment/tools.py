@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -39,16 +40,16 @@ def _row(source: str, row: dict, rec: dict | None = None) -> dict | None:
     rec_id = str(pick(row, "recommendationId", "recommendationTypeId", "ruleId", "checkId") or "")
     if not rid and not rec_id:
         return None
-    text = pick(row, "recommendation", "description", "shortDescription", "problem") or \
+    text = pick(row, "recommendation", "recommendationTitle", "description", "shortDescription", "problem") or \
         pick(rec, "recommendation", "description", "shortDescription", "problem") or rec_id
     return {
         "source": source,
         "rec_id": rec_id,
         "resource_id": rid,
         "resource_name": rid.rstrip("/").rsplit("/", 1)[-1] if rid else str(pick(row, "name")),
-        "type": str(pick(row, "type", "resourceType") or pick(rec, "resourceType", "type")),
+        "type": str(pick(row, "type", "resourceType", "Resource Type") or pick(rec, "resourceType", "type")),
         "impact": str(pick(row, "impact") or pick(rec, "impact") or "Medium").capitalize(),
-        "category": str(pick(row, "category", "pillar") or pick(rec, "category", "pillar")),
+        "category": str(pick(row, "recommendationControl", "category", "pillar") or pick(rec, "category", "pillar")),
         "recommendation": str(text),
         "link": str(pick(row, "learnMore", "learnMoreLink") or pick(rec, "learnMore", "learnMoreLink")),
     }
@@ -91,8 +92,10 @@ def _xlsx_rows(path: Path) -> dict:
         rows = list(ws.iter_rows(values_only=True))
         if not rows:
             continue
-        head = [str(h) if h is not None else "" for h in rows[0]]
-        sheets[ws.title] = [dict(zip(head, r)) for r in rows[1:] if any(c is not None for c in r)]
+        # analyzer sheets carry banner rows above the real header
+        hi = next((i for i, r in enumerate(rows[:40]) if {"id", "name"} <= {_norm(c) for c in r if c is not None}), 0)
+        head = [str(h) if h is not None else "" for h in rows[hi]]
+        sheets[ws.title] = [dict(zip(head, r)) for r in rows[hi + 1:] if any(c is not None for c in r)]
     wb.close()
     return sheets
 
@@ -120,6 +123,12 @@ def load_wara(path: Path) -> list:
     return out
 
 
+def _resolve(cmd: list) -> list:
+    # Windows az/azqr shims (.cmd) are not found by CreateProcess without an explicit path
+    exe = shutil.which(cmd[0])
+    return [exe, *cmd[1:]] if exe else cmd
+
+
 def run_azqr(subscription: str, resource_groups: list, out_dir: Path, runner=None) -> Path:
     """Run the official azqr binary (`azqr scan`) to produce JSON. Only `azqr scan` is permitted; it is read-only."""
     out_dir = Path(out_dir)
@@ -129,5 +138,5 @@ def run_azqr(subscription: str, resource_groups: list, out_dir: Path, runner=Non
         cmd += ["--resource-group", g]
     if cmd[:2] != ["azqr", "scan"]:
         raise ToolRunViolation("only `azqr scan` may be invoked")
-    (runner or (lambda c: subprocess.run(c, check=True, shell=False)))(cmd)
+    (runner or (lambda c: subprocess.run(_resolve(c), check=True, shell=False)))(cmd)
     return out_dir

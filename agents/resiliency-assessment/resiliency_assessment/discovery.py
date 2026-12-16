@@ -6,6 +6,7 @@ Offline mode loads a sanitized fixture.
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -20,6 +21,12 @@ GRAPH_QUERY = (
 
 class ReadOnlyViolation(Exception):
     pass
+
+
+def _resolve(cmd: list) -> list:
+    # Windows az/azqr shims (.cmd) are not found by CreateProcess without an explicit path
+    exe = shutil.which(cmd[0])
+    return [exe, *cmd[1:]] if exe else cmd
 
 
 def assert_read_only(args: list) -> None:
@@ -38,7 +45,7 @@ def assert_read_only(args: list) -> None:
 
 def run_az(args: list) -> object:
     assert_read_only(args)
-    out = subprocess.run(args, capture_output=True, text=True, check=True, shell=False).stdout
+    out = subprocess.run(_resolve(args), capture_output=True, text=True, check=True, shell=False).stdout
     return json.loads(out or "null")
 
 
