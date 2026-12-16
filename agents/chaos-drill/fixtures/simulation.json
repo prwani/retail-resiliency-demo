@@ -1,0 +1,6 @@
+{
+  "web-app-stop": {"mode": "down_until_rollback", "recoverAfterRollbackSeconds": 20},
+  "frontdoor-origin-disable": {"mode": "no_impact"},
+  "sql-failover-group-planned": {"mode": "down_for", "seconds": 240},
+  "cosmos-failover-priority": {"mode": "down_for", "seconds": 1200}
+}

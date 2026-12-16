@@ -1,0 +1,29 @@
+name: chaos-drill-agents
+
+on:
+  pull_request:
+    paths:
+      - "agents/chaos-drill/**"
+      - ".github/workflows/chaos-drill.yml"
+  push:
+    branches: [main]
+    paths:
+      - "agents/chaos-drill/**"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        working-directory: agents/chaos-drill
+        run: python -m unittest discover -s tests -t .
+      - name: Offline simulation
+        working-directory: agents/chaos-drill
+        run: python -m chaos_drill run --simulate --out "$RUNNER_TEMP/chaos-drill"

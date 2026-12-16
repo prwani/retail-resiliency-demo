@@ -28,3 +28,5 @@ status-viewer/deployments.json
 agents/resiliency-assessment/reports/
 agents/resiliency-assessment/assessment.config.json
 agents/resiliency-assessment/tool-output/
+agents/chaos-drill/reports/
+agents/chaos-drill/chaos-drill.config.json
