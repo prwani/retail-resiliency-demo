@@ -58,6 +58,14 @@ def run_report(inv=None, azqr=True, wara=True, plan=True):
 
 
 class ToolIngestTests(unittest.TestCase):
+    @staticmethod
+    def skipIfMissing():
+        try:
+            import openpyxl
+        except ImportError:
+            raise unittest.SkipTest('openpyxl not installed')
+        return openpyxl
+
     def test_adapters_normalize_rows(self):
         a, w = load_azqr(FIXTURES / "azqr-sample.json"), load_wara(FIXTURES / "wara-sample.json")
         self.assertEqual(len(a), 5)
@@ -65,7 +73,7 @@ class ToolIngestTests(unittest.TestCase):
         self.assertTrue(all(r["source"] in ("azqr", "wara") for r in a + w))
 
     def test_wara_xlsx(self):
-        import openpyxl
+        openpyxl = self.skipIfMissing()
         wb = openpyxl.Workbook()
         ws = wb.active
         ws.title = "ImpactedResources"
