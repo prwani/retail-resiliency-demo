@@ -132,3 +132,20 @@ The lifecycle steps above describe the default single-zone deployment. With the 
 
 ## Data backups
 Before a teardown, export data to the retained etailbcp01bkp account (CSV + native dumps); see [ackup-restore.md](backup-restore.md). Backups survive deletion of the workload RG.
+
+## VM Scheduled Events (poller, Azure Monitor Agent, alert)
+
+`infra-bicep/vm-scheduled-events.bicep` is a standalone, resource-group-scope template for the four VMs (loyalty `lysql`/`lyw0` on Windows, WMS `wmsapp`/`wmsdb` on Linux). VMs must be running when it is deployed. It adds:
+
+- a Run Command per VM that installs an IMDS poller (Windows scheduled task `AzScheduledEventsPoller`, Linux systemd service `azscheduledevents`) writing to the Application event log (source `AzScheduledEvents`, 4100 heartbeat, 4101 event, 4102 approval, 4199 failure) or syslog `local4`;
+- data collection rules and associations sending those logs to the existing `<prefix>-logs` workspace through Azure Monitor Agent;
+- a scheduled-query alert (`<prefix>-vm-scheduled-events-alert`, 5 min) that fires when a scheduled event is logged; pass `actionGroupId` to notify.
+
+Early approval of Reboot/Redeploy events is off by default (`approveEarly=false`).
+
+```powershell
+az deployment group what-if -g <workload-rg> -f infra-bicep/vm-scheduled-events.bicep -p name=<prefix> location=<region>
+az deployment group create  -g <workload-rg> -f infra-bicep/vm-scheduled-events.bicep -p name=<prefix> location=<region>
+```
+
+Verify: Run Command output shows `state=Running` / `service=active`; in Log Analytics, `Event | where Source=='AzScheduledEvents'` / `Syslog | where ProcessName=='azscheduledevents'` and `Heartbeat` show each VM. Resource groups carry the tag `project=retail-resiliency`.
